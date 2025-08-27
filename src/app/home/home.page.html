@@ -1,0 +1,204 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Smart Ring Demo</ion-title>
+    <ion-buttons slot="end">
+      <ion-badge [color]="isDeviceOn ? 'success' : 'danger'">
+        {{ isDeviceOn ? 'ONLINE' : 'OFFLINE' }}
+      </ion-badge>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="container">
+    
+    <!-- Debug Section - Test if text is visible -->
+    <div style="background: white; padding: 20px; margin: 20px 0; border: 2px solid red; color: black !important;">
+      <h1 style="color: black !important; font-size: 24px !important;">DEBUG: Can you see this text?</h1>
+      <p style="color: blue !important; font-size: 16px !important;">Device Status: {{ isDeviceOn ? 'ON' : 'OFF' }}</p>
+      <p style="color: green !important; font-size: 16px !important;">Heart Rate: {{ heartRate }}</p>
+    </div>
+
+    <!-- Simple Text Test -->
+    <h1 style="color: black !important; font-size: 32px !important; text-align: center; margin: 20px 0;">Smart Ring Demo</h1>
+    <p style="color: black !important; font-size: 18px !important; text-align: center;">Device Status: {{ isDeviceOn ? 'ONLINE' : 'OFFLINE' }}</p>
+
+    <!-- Data Simulation Section -->
+    <div class="section-header">
+      <h2 style="color: black !important; font-size: 24px !important;">Data Simulation</h2>
+      <p style="color: gray !important; font-size: 16px !important;">Monitor and control smart ring metrics</p>
+    </div>
+
+    <div class="metrics-grid">
+      
+      <!-- Heart Rate Card -->
+      <div class="metric-card neomorphic-card">
+        <div class="metric-icon">
+          <ion-icon name="heart" color="danger"></ion-icon>
+        </div>
+        <div class="metric-content">
+          <h3 style="color: black !important; font-size: 16px !important;">Heart Rate</h3>
+          <div class="metric-value" style="color: #FF8C42 !important; font-size: 28px !important;">
+            {{ isDeviceOn ? heartRate : '--' }} 
+            <span class="unit" style="color: gray !important; font-size: 14px !important;">bpm</span>
+          </div>
+          <div class="metric-controls">
+            <ion-button 
+              (click)="sendHeartRate()" 
+              fill="clear" 
+              size="small"
+              [disabled]="!isDeviceOn"
+              class="send-btn">
+              Send
+            </ion-button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Steps Card -->
+      <div class="metric-card neomorphic-card">
+        <div class="metric-icon">
+          <ion-icon name="walk" color="success"></ion-icon>
+        </div>
+        <div class="metric-content">
+          <h3 style="color: black !important; font-size: 16px !important;">Steps</h3>
+          <div class="metric-value" style="color: #FF8C42 !important; font-size: 28px !important;">
+            {{ isDeviceOn ? steps.toLocaleString() : '--' }}
+            <span class="unit" style="color: gray !important; font-size: 14px !important;">steps</span>
+          </div>
+          <div class="metric-controls">
+            <ion-button 
+              (click)="decrementSteps()" 
+              fill="clear" 
+              size="small"
+              [disabled]="!isDeviceOn"
+              class="control-btn">
+              -
+            </ion-button>
+            <ion-button 
+              (click)="incrementSteps()" 
+              fill="clear" 
+              size="small"
+              [disabled]="!isDeviceOn"
+              class="control-btn">
+              +
+            </ion-button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Temperature Card -->
+      <div class="metric-card neomorphic-card">
+        <div class="metric-icon">
+          <ion-icon name="thermometer" color="warning"></ion-icon>
+        </div>
+        <div class="metric-content">
+          <h3 style="color: black !important; font-size: 16px !important;">Temperature</h3>
+          <div class="metric-value" style="color: #FF8C42 !important; font-size: 28px !important;">
+            {{ isDeviceOn ? temperature : '--' }}
+            <span class="unit" style="color: gray !important; font-size: 14px !important;">°C</span>
+          </div>
+          <div class="metric-controls">
+            <ion-button 
+              (click)="decrementTemperature()" 
+              fill="clear" 
+              size="small"
+              [disabled]="!isDeviceOn"
+              class="control-btn">
+              -
+            </ion-button>
+            <ion-button 
+              (click)="incrementTemperature()" 
+              fill="clear" 
+              size="small"
+              [disabled]="!isDeviceOn"
+              class="control-btn">
+              +
+            </ion-button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Battery Card -->
+      <div class="metric-card neomorphic-card">
+        <div class="metric-icon">
+          <ion-icon 
+            [name]="batteryLevel > 20 ? 'battery-half' : 'battery-dead'" 
+            [color]="batteryLevel > 20 ? 'medium' : 'danger'">
+          </ion-icon>
+        </div>
+        <div class="metric-content">
+          <h3 style="color: black !important; font-size: 16px !important;">Battery</h3>
+          <div class="metric-value" style="color: #FF8C42 !important; font-size: 28px !important;">
+            {{ isDeviceOn ? batteryLevel : '--' }}
+            <span class="unit" style="color: gray !important; font-size: 14px !important;">%</span>
+          </div>
+          <div class="battery-bar">
+            <div 
+              class="battery-fill" 
+              [style.width.%]="isDeviceOn ? batteryLevel : 0"
+              [class.low-battery]="batteryLevel <= 20">
+            </div>
+          </div>
+          <div class="metric-controls">
+            <ion-button 
+              (click)="decrementBattery()" 
+              fill="clear" 
+              size="small"
+              [disabled]="!isDeviceOn"
+              class="control-btn">
+              -
+            </ion-button>
+            <ion-button 
+              (click)="incrementBattery()" 
+              fill="clear" 
+              size="small"
+              [disabled]="!isDeviceOn"
+              class="control-btn">
+              +
+            </ion-button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Batch Actions -->
+    <div class="batch-actions">
+      <ion-button 
+        (click)="sendAllData()" 
+        expand="block" 
+        [disabled]="!isDeviceOn">
+        Send All Data
+      </ion-button>
+    </div>
+
+    <!-- Device Controls Section -->
+    <div class="section-header">
+      <h2 style="color: black !important; font-size: 24px !important;">Device Controls</h2>
+      <p style="color: gray !important; font-size: 16px !important;">Manage smart ring power state</p>
+    </div>
+
+    <div class="device-controls">
+      <div class="control-card neomorphic-card">
+        <div class="control-content">
+          <div class="control-info">
+            <h3 style="color: black !important; font-size: 18px !important;">Smart Ring Power</h3>
+            <p style="color: gray !important; font-size: 14px !important;">{{ isDeviceOn ? 'Device is connected and active' : 'Device is offline' }}</p>
+          </div>
+          <ion-toggle 
+            [(ngModel)]="isDeviceOn" 
+            (ionChange)="onDeviceToggle($event)"
+            [color]="isDeviceOn ? 'success' : 'medium'"
+            class="power-toggle">
+          </ion-toggle>
+        </div>
+        <div class="status-indicator" [class.active]="isDeviceOn">
+          <div class="pulse-ring"></div>
+          <div class="pulse-dot"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

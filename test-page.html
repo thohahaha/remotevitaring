@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .test-card {
+            background: white;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .orange { color: #FF8C42; }
+        .big { font-size: 24px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1 class="orange big">🔧 TEST PAGE - Smart Ring Demo</h1>
+    
+    <div class="test-card">
+        <h2>✅ Basic HTML/CSS Test</h2>
+        <p>If you can see this, HTML and CSS are working!</p>
+        <ul>
+            <li>Text: ✅ Working</li>
+            <li>Colors: <span class="orange">✅ Orange theme working</span></li>
+            <li>Layout: ✅ Cards visible</li>
+        </ul>
+    </div>
+
+    <div class="test-card">
+        <h2>📱 Ionic App Status</h2>
+        <p><strong>Main App URL:</strong> <a href="http://localhost:8100">http://localhost:8100</a></p>
+        <p><strong>This Test Page:</strong> Working properly</p>
+        <p><strong>Issue:</strong> Main Ionic app content not visible</p>
+    </div>
+
+    <div class="test-card">
+        <h2>🎯 Expected Ionic App Features</h2>
+        <ul>
+            <li>Header with "Smart Ring Demo" title</li>
+            <li>ONLINE/OFFLINE badge</li>
+            <li>Data Simulation section with 4 metric cards</li>
+            <li>Device Controls with toggle switch</li>
+            <li>Orange neuromorphic theme</li>
+        </ul>
+    </div>
+
+    <div class="test-card">
+        <h2>🔍 Debug Instructions</h2>
+        <ol>
+            <li>Open browser DevTools (F12)</li>
+            <li>Check Console tab for errors</li>
+            <li>Go to <a href="http://localhost:8100">main app</a></li>
+            <li>Look for red debug section at top</li>
+            <li>If debug section not visible → Angular issue</li>
+            <li>If debug section visible → CSS issue</li>
+        </ol>
+    </div>
+
+    <div class="test-card">
+        <h2>⚡ Quick Actions</h2>
+        <button onclick="window.open('http://localhost:8100', '_blank')" 
+                style="background: #FF8C42; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+            🚀 Open Main App
+        </button>
+        <br><br>
+        <button onclick="location.reload()" 
+                style="background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+            🔄 Refresh This Page
+        </button>
+    </div>
+
+    <script>
+        console.log('✅ Simple HTML test page loaded successfully');
+        console.log('🎯 Main Ionic app should be at: http://localhost:8100');
+        
+        // Test if we can access the main app
+        fetch('http://localhost:8100')
+            .then(response => {
+                if (response.ok) {
+                    console.log('✅ Main Ionic server is responding');
+                } else {
+                    console.log('❌ Main Ionic server issue');
+                }
+            })
+            .catch(error => {
+                console.log('❌ Cannot reach main Ionic server:', error);
+            });
+    </script>
+</body>
+</html>
